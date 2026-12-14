@@ -17,11 +17,13 @@ else
   gem "solidus_frontend", github: "solidusio/solidus", branch: branch
 end
 
+gem "json", "< 3"
+
 # Needed to help Bundler figure out how to resolve dependencies,
 # otherwise it takes forever to resolve them.
 # See https://github.com/bundler/bundler/issues/6677
-rails_requirement_string = ENV.fetch("RAILS_VERSION", "~> 8.0")
-gem "rails", rails_requirement_string
+rails_version = ENV.fetch("RAILS_VERSION", "8.0")
+gem "rails", "~> #{rails_version}.0"
 
 # Provides basic authentication functionality for testing parts of your engine
 gem "solidus_auth_devise"
@@ -34,8 +36,7 @@ when "mysql"
 when "postgresql"
   gem "pg"
 else
-  rails_version = Gem::Requirement.new(rails_requirement_string).requirements[0][1]
-  sqlite_version = (rails_version < Gem::Version.new(7.2)) ? "~> 1.4" : "~> 2.0"
+  sqlite_version = (Gem::Version.new(rails_version) < Gem::Version.new("7.2")) ? "~> 1.4" : "~> 2.0"
 
   gem "sqlite3", sqlite_version
 end
